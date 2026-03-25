@@ -1,0 +1,153 @@
+🎯 COMPLETE SETUP GUIDE - STEP BY STEP
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 1: DASHBOARD IS ALREADY RUNNING ✓
+
+The dashboard services are already up and running on your system:
+  ✓ Frontend: http://localhost:8080
+  ✓ Backend API: http://localhost:3002
+  ✓ Redis Cache: localhost:6380
+
+Verify by opening: http://localhost:8080 in your browser
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 2: START A SAMPLE AI AGENT
+
+There are TWO ways to start the sample agent:
+
+OPTION A: Using Batch File (Easiest)
+═══════════════════════════════════════════════════════════════════════════
+1. Open File Explorer
+2. Navigate to: C:\Users\AHMED\Documents\ultimate-local-ai-os
+3. Double-click: start_agent.bat
+4. Wait for it to install Flask (one-time only)
+5. See message: "Agent running on http://localhost:5000"
+6. Leave this window open
+
+OPTION B: Using PowerShell
+═══════════════════════════════════════════════════════════════════════════
+1. Open PowerShell
+2. Run: cd C:\Users\AHMED\Documents\ultimate-local-ai-os
+3. Run: Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+   (If asked, type: Y and press Enter)
+4. Run: .\start_agent.ps1
+5. Wait for Flask to be installed
+6. See message: "Agent running on http://localhost:5000"
+
+OPTION C: Manual (Advanced)
+═══════════════════════════════════════════════════════════════════════════
+1. Open PowerShell or Command Prompt
+2. Run: python -m pip install flask
+3. Run: python C:\Users\AHMED\Documents\ultimate-local-ai-os\sample_agent.py
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 3: REGISTER AGENT IN DASHBOARD
+
+Once the agent is running (you'll see "Agent running on http://localhost:5000"):
+
+1. Open your browser: http://localhost:8080
+2. Click the "+ Register Agent" button (top right)
+3. Fill in the form:
+   
+   Agent ID:      sample-agent-001
+   Agent Name:    Sample AI Agent
+   Endpoint URL:  http://localhost:5000
+   Capabilities:  task-execution, data-processing, text-analysis
+   
+4. Click "Register Agent" button
+5. You should see your agent appear on the dashboard!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 4: TEST THE AGENT
+
+Once registered:
+
+1. Find "Sample AI Agent" card on the dashboard
+2. Click "Execute Task" button
+3. Enter a task name, for example:
+   - "test" (runs a basic test)
+   - "echo: Hello World" (echoes back the message)
+   - "data-process" (any custom task)
+4. Click OK
+5. See the result appear immediately on the agent card!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️ TROUBLESHOOTING
+
+Problem: "ModuleNotFoundError: No module named 'flask'"
+Solution: 
+  1. Open Command Prompt or PowerShell
+  2. Run: python -m pip install flask
+
+Problem: "Python not found"
+Solution:
+  1. Download from: https://www.python.org/downloads/
+  2. Install with "Add Python to PATH" checked
+  3. Restart your computer
+
+Problem: Agent won't start
+Solution:
+  1. Check Python is installed: python --version
+  2. Check Flask is installed: pip list | grep flask
+  3. Try manual start: python sample_agent.py
+  4. Check for errors in the output
+
+Problem: Can't register agent in dashboard
+Solution:
+  1. Make sure agent is running (check console window)
+  2. Verify endpoint is: http://localhost:5000
+  3. Check browser console for errors (F12)
+  4. Try refreshing the page (Ctrl+R)
+
+Problem: Dashboard shows error connecting to API
+Solution:
+  1. Verify all containers running: docker ps
+  2. Check backend logs: docker logs ai-dashboard-backend
+  3. Try health check: Invoke-WebRequest http://localhost:3002/health
+  4. Restart Docker: docker compose down && docker compose up -d
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📌 IMPORTANT DETAILS
+
+Dashboard Ports:
+  • Frontend: http://localhost:8080
+  • Backend API: http://localhost:3002
+  • Redis: localhost:6380
+
+Agent Port:
+  • Sample Agent: http://localhost:5000
+
+Keep Open:
+  ✓ Browser tab with dashboard (http://localhost:8080)
+  ✓ Agent command window (running sample_agent.py)
+  ✓ Docker containers (should be running)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📚 WHAT TO DO NEXT
+
+After everything is working:
+
+1. Register multiple agents
+2. Build your own AI agents (Python/Node.js/any language)
+3. Send different types of tasks
+4. Monitor agent status in real-time
+5. Check the API documentation in API.md
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ YOU'RE READY TO GO!
+
+Summary of steps:
+1. ✓ Dashboard running at http://localhost:8080
+2. → Start agent: Run start_agent.bat (in File Explorer)
+3. → Register agent: Click "+ Register Agent" button
+4. → Test: Click "Execute Task" and try it out!
+
+Good luck! 🚀

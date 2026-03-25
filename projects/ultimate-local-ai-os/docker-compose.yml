@@ -1,0 +1,56 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: ai-dashboard-backend
+    ports:
+      - "3002:3001"
+    environment:
+      NODE_ENV: development
+      PORT: 3001
+      AGENT_HOST: localhost
+    volumes:
+      - ./backend/src:/app/src
+    networks:
+      - ai-network
+    develop:
+      watch:
+        - action: sync
+          path: ./backend/src
+          target: /app/src
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: ai-dashboard-frontend
+    ports:
+      - "8080:3000"
+    environment:
+      VITE_API_URL: http://localhost:3002
+    volumes:
+      - ./frontend/src:/app/src
+    networks:
+      - ai-network
+    depends_on:
+      - backend
+    develop:
+      watch:
+        - action: sync
+          path: ./frontend/src
+          target: /app/src
+
+  redis:
+    image: redis:7-alpine
+    container_name: ai-dashboard-redis
+    ports:
+      - "6380:6379"
+    networks:
+      - ai-network
+
+networks:
+  ai-network:
+    driver: bridge

@@ -1,0 +1,103 @@
+✅ YOUR AI DASHBOARD IS NOW RUNNING!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📌 PORT CONFIGURATION (Updated to avoid conflicts)
+
+Dashboard (Frontend):  http://localhost:8080
+Backend API:         http://localhost:3002
+Redis Cache:         localhost:6380
+
+Previous:            Updated:
+3000 → 8080          (Dashboard)
+3001 → 3002          (Backend API)
+6379 → 6380          (Redis)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 CONTAINERS RUNNING
+
+✅ ai-dashboard-frontend .... http://localhost:8080
+✅ ai-dashboard-backend ...... http://localhost:3002/api
+✅ ai-dashboard-redis ........ localhost:6380
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 NEXT STEPS
+
+1. Open your dashboard:
+   http://localhost:8080
+
+2. Register your first AI agent:
+   Click "+ Register Agent" and fill in:
+   - ID: my-agent-001
+   - Name: My First Agent
+   - Endpoint: http://localhost:5000
+   - Capabilities: task-execution
+
+3. Create and run an AI agent locally:
+   
+   Python Example:
+   ═════════════════════════════════════
+   from flask import Flask, request, jsonify
+   
+   app = Flask(__name__)
+   
+   @app.route('/execute', methods=['POST'])
+   def execute():
+       data = request.json
+       task = data.get('task', 'unknown')
+       return jsonify({
+           'success': True,
+           'result': f'Executed: {task}'
+       })
+   
+   if __name__ == '__main__':
+       app.run(port=5000)
+   ═════════════════════════════════════
+
+4. Execute tasks from the dashboard
+   See results in real-time!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📡 USEFUL COMMANDS
+
+Stop all services:
+  docker compose down
+
+View logs:
+  docker compose logs -f
+
+Check specific service:
+  docker logs ai-dashboard-backend
+  docker logs ai-dashboard-frontend
+
+View running containers:
+  docker ps
+
+Health check API:
+  Invoke-WebRequest http://localhost:3002/health -UseBasicParsing
+
+Get all agents:
+  Invoke-WebRequest http://localhost:3002/api/agents -UseBasicParsing
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️ NOTE: Older ports (3000, 3001, 6379) were in use by:
+   - open-webui (port 3001)
+   - Other services
+
+New ports ensure no conflicts:
+   - 8080 (Dashboard)
+   - 3002 (API)
+   - 6380 (Redis)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎉 EVERYTHING IS READY!
+
+Open your browser now:
+→ http://localhost:8080
+
+Start building with your AI agents! 🚀
